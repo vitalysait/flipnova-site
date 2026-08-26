@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipNova</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+  <style>
+    .netlify-badge, [data-netlify-identity-menu], .nc-tick{ display:none!important; }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <span class="logo-icon">&#9889;</span> FLIPNOVA
+      </div>
+      <div class="nav-links">
+        <a href="#features">Функции</a>
+        <a href="#screenshots">Скрины</a>
+        <a href="#download">Скачать</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="container">
+      <div class="hero-badge">v2.1.1 &mdash; Свежий релиз</div>
+      <h1 class="hero-title">FLIP<span class="accent">NOVA</span></h1>
+      <p class="hero-subtitle">Мощный инструмент для сканирования IP-камер, Wi-Fi сетей и BLE-устройств. Обнаружение, брутфорс, архив записей &mdash; всё в одном приложении.</p>
+      <div class="hero-buttons">
+        <a href="#download" class="btn btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать APK
+        </a>
+        <a href="https://github.com/vitalysait/FLIPNOVA" target="_blank" class="btn btn-outline">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://t.me/FLIPNOVA" target="_blank" class="btn btn-outline btn-telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.492-1.302.48-.428-.012-1.252-.242-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title reveal">Возможности</h2>
+      <p class="section-subtitle reveal">Всё, что нужно для работы с сетями и камерами</p>
+
+      <div class="feature-category reveal">
+        <h3 class="category-title"><span class="category-icon">&#127909;</span> IP Cameras</h3>
+        <div class="features-grid">
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon">&#128269;</div>
+            <h3>Два режима поиска</h3>
+            <p><strong>SCAN NETWORK</strong> &mdash; скан всей подсети (254 адреса) по портам 80/443/554/8080/8000/8888 с живым логом. <strong>SCAN ONVIF</strong> &mdash; обнаружение камер по WS-Discovery (multicast). Видит даже молчащие камеры. Модель и производитель через SOAP.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon">&#128100;</div>
+            <h3>Автоопределение имён</h3>
+            <p>Камеры подписаны: имя из веб-интерфейса или ONVIF GetDeviceInformation. Без имени &mdash; метка IPCAM-&lt;последний октет IP&gt;.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-3">
+            <div class="feature-icon">&#128248;</div>
+            <h3>Просмотр снимка [VIEW IMAGE]</h3>
+            <p>Перебор типовых путей (/snapshot.jpg, /image.jpg, /snapshot.cgi...), проверка кадра по magic-байтам. Для RTSP-камер &mdash; авто-перебор HTTP-портов. Авторизация в 3 слоя: сохранённые креды, анонимный доступ, 29 заводских учёток.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon">&#128296;</div>
+            <h3>Брутфорс паролей [BRUTE]</h3>
+            <p>HTTP Basic auth: 12 логинов x ~130 паролей (заводские связки hikvision/dahua/xiaomi/axis). Свои списки. 6 параллельных потоков, прогресс, лог каждой попытки, кнопка STOP. Распознаёт страницы логина. Найденный пароль &mdash; авто-сохранение.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon">&#128274;</div>
+            <h3>Хранилище доступов [VAULT]</h3>
+            <p>Все найденные креды хранятся в приложении: ip / user:pass. Копирование в один тап, удаление. VIEW и ARCHIVE сначала пробуют сохранённые креды.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-3">
+            <div class="feature-icon">&#127909;</div>
+            <h3>Архив записей [ARCHIVE]</h3>
+            <p>Перебор хранилищ: /record/, /mnt/sd/, /mnt/mtd/, CGI-листинги hi3510. Парсинг HTML и текстовых листингов, фильтр медиа-файлов (.mp4 .avi .mov .mkv .h264 .jpg). Тап по файлу &mdash; копирование прямой ссылки.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-category reveal">
+        <h3 class="category-title"><span class="category-icon">&#128246;</span> Wi-Fi</h3>
+        <div class="features-grid">
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon">&#128273;</div>
+            <h3>VAULT &mdash; хранилище паролей</h3>
+            <p>Список сетей и паролей, копирование, удаление, ручное добавление. Найденный брутом пароль сохраняется автоматически.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon">&#9889;</div>
+            <h3>Исправлен баг подбора</h3>
+            <p>На новых Android верный пароль помечался как ошибочный. Теперь работает честно &mdash; нативная проверка состояния подключения заменена.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-category reveal">
+        <h3 class="category-title"><span class="category-icon">&#127912;</span> Интерфейс</h3>
+        <div class="features-grid">
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon">&#127769;</div>
+            <h3>Светлая и тёмная тема</h3>
+            <p>Переключатель в SETTING. Меняется вся палитра, статус-бар и навигация. Выбор запоминается.</p>
+          </div>
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon">&#128274;</div>
+            <h3>Обфускация и защита</h3>
+            <p>Сборка с обфускацией кода + R8 + ProGuard. Символы вынесены в отдельные маппинги.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="credits reveal">
+        <p>&#10084;&#65039; Идеи и функции вдохновлены проектом <a href="https://github.com/unvoiddd/Dolphy-App" target="_blank">Dolphy-App</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="screenshots" id="screenshots">
+    <div class="container">
+      <h2 class="section-title reveal">Скриншоты</h2>
+      <p class="section-subtitle reveal">Как выглядит приложение</p>
+      <div class="screenshots-grid">
+        <div class="screenshot-item reveal reveal-delay-1">
+          <img src="screenshots/photo_1_2026-08-26_18-00-07.jpg" alt="Скриншот 1" style="width:100%;display:block;border-radius:var(--radius);">
+        </div>
+        <div class="screenshot-item reveal reveal-delay-2">
+          <img src="screenshots/photo_2_2026-08-26_17-59-12.jpg" alt="Скриншот 2" style="width:100%;display:block;border-radius:var(--radius);">
+        </div>
+        <div class="screenshot-item reveal reveal-delay-3">
+          <img src="screenshots/photo_3_2026-08-26_17-59-12.jpg" alt="Скриншот 3" style="width:100%;display:block;border-radius:var(--radius);">
+        </div>
+        <div class="screenshot-item reveal reveal-delay-1">
+          <img src="screenshots/photo_4_2026-08-26_17-59-12.jpg" alt="Скриншот 4" style="width:100%;display:block;border-radius:var(--radius);">
+        </div>
+        <div class="screenshot-item reveal reveal-delay-2">
+          <img src="screenshots/photo_5_2026-08-26_17-59-12.jpg" alt="Скриншот 5" style="width:100%;display:block;border-radius:var(--radius);">
+        </div>
+        <div class="screenshot-item reveal reveal-delay-3">
+          <img src="screenshots/photo_6_2026-08-26_17-59-12.jpg" alt="Скриншот 6" style="width:100%;display:block;border-radius:var(--radius);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="container">
+      <h2 class="section-title reveal">Скачать</h2>
+      <p class="section-subtitle reveal">Последняя стабильная версия</p>
+      <div class="download-card reveal">
+        <div class="download-info">
+          <div class="download-version">FLIPNOVA v2.1.1</div>
+          <p>Скачайте APK-файл и установите на своё Android-устройство. Не забудьте разрешить установку из неизвестных источников.</p>
+          <ul class="download-details">
+            <li><strong>Платформа:</strong> Android 7.0+</li>
+            <li><strong>Размер:</strong> ~10 MB</li>
+            <li><strong>Обновлено:</strong> Август 2026</li>
+          </ul>
+        </div>
+        <div class="download-action">
+          <a href="https://github.com/vitalysait/FLIPNOVA/releases/download/FLPNOVA/app-release.2.apk" class="btn btn-primary btn-large" download>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать APK
+          </a>
+          <span class="download-hash">SHA256: проверь после сборки</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <p>&copy; 2026 FLIPNOVA. Все права защищены.</p>
+      <div class="footer-links">
+        <a href="https://github.com/vitalysait/FLIPNOVA" target="_blank">GitHub</a>
+        <a href="https://t.me/FLIPNOVA" target="_blank">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
