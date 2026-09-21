@@ -21,6 +21,8 @@
   --green: #22c55e;
   --radius: 16px;
   --radius-sm: 10px;
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
 }
 
 html {
@@ -29,7 +31,7 @@ html {
 
 body {
   font-family: 'Inter', -apple-system, sans-serif;
-  background: var(--bg);
+  background: #101116;
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
@@ -41,29 +43,56 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.08), transparent 28%),
-    radial-gradient(circle at 80% 30%, rgba(34, 197, 94, 0.06), transparent 24%),
-    linear-gradient(rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.04), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(34, 197, 94, 0.035), transparent 24%),
+    linear-gradient(135deg, #17181f 0%, #111219 45%, #191a20 100%);
   background-size: 100% 100%, 100% 100%, 100% 100%;
   pointer-events: none;
   z-index: -2;
+  transition: background 0.18s ease;
+}
+body.cursor-active::before {
+  background:
+    radial-gradient(circle 560px at var(--cursor-x) var(--cursor-y), rgba(124, 92, 255, 0.32), rgba(56, 189, 248, 0.14) 34%, rgba(34, 197, 94, 0.07) 52%, transparent 72%),
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.04), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(34, 197, 94, 0.035), transparent 24%),
+    linear-gradient(135deg, #17181f 0%, #111219 45%, #191a20 100%);
+}
+body.cursor-on-button::before {
+  background:
+    radial-gradient(circle 700px at var(--cursor-x) var(--cursor-y), rgba(167, 139, 250, 0.42), rgba(56, 189, 248, 0.2) 32%, rgba(34, 197, 94, 0.1) 52%, transparent 74%),
+    radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.04), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(34, 197, 94, 0.035), transparent 24%),
+    linear-gradient(135deg, #17181f 0%, #111219 45%, #191a20 100%);
 }
 
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255,255,255,0.02),
-    rgba(255,255,255,0.02) 1px,
-    transparent 1px,
-    transparent 110px
-  );
-  opacity: 0.8;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.025),
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 110px
+    );
+  opacity: 0.78;
   pointer-events: none;
   z-index: -1;
   animation: gridShift 14s linear infinite;
+}
+body.cursor-active::after {
+  background-image:
+    radial-gradient(circle 260px at var(--cursor-x) var(--cursor-y), rgba(255,255,255,0.12), transparent 64%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.025),
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 110px
+    );
 }
 
 .container {
@@ -94,6 +123,35 @@ body::after {
   bottom: -100px;
   left: -100px;
 }
+.cursor-glow {
+  position: fixed;
+  left: var(--cursor-x);
+  top: var(--cursor-y);
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(167, 139, 250, 0.22) 0%, rgba(56, 189, 248, 0.12) 28%, rgba(34, 197, 94, 0.06) 45%, transparent 70%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  filter: blur(18px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.24s ease, transform 0.24s ease, width 0.24s ease, height 0.24s ease;
+  z-index: 0;
+}
+body.cursor-active .cursor-glow {
+  opacity: 0.95;
+  transform: translate(-50%, -50%) scale(1);
+}
+body.cursor-on-button .cursor-glow {
+  width: 940px;
+  height: 940px;
+  background:
+    radial-gradient(circle, rgba(167, 139, 250, 0.36) 0%, rgba(56, 189, 248, 0.2) 24%, rgba(34, 197, 94, 0.11) 46%, transparent 70%);
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.04);
+}
 
 /* NAVBAR */
 .navbar {
@@ -106,6 +164,14 @@ body::after {
   backdrop-filter: blur(20px);
   background: rgba(10, 10, 15, 0.7);
   border-bottom: 1px solid var(--border);
+}
+.hero,
+.features,
+.screenshots,
+.download,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 .nav-container {
   display: flex;
@@ -371,6 +437,7 @@ body::after {
 
 /* BUTTONS */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -382,18 +449,39 @@ body::after {
   transition: all 0.25s;
   cursor: pointer;
   border: none;
+  isolation: isolate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border-radius: calc(var(--radius-sm) + 34px);
+  background:
+    radial-gradient(circle at center, rgba(167, 139, 250, 0.48), rgba(56, 189, 248, 0.22) 34%, rgba(34, 197, 94, 0.08) 52%, transparent 74%);
+  opacity: 0;
+  transform: scale(0.78);
+  filter: blur(2px);
+  transition: opacity 0.28s ease, transform 0.28s ease, filter 0.28s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.btn:hover::after,
+.btn:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
 }
 .btn-primary {
   background: var(--accent);
   color: #fff;
-  position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 0 0 rgba(124, 92, 255, 0);
 }
 .btn-primary::before {
   content: "";
   position: absolute;
-  inset: -30%;
+  inset: 0;
+  border-radius: inherit;
   background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 52%);
   transform: scale(0.8);
   opacity: 0;
@@ -402,7 +490,7 @@ body::after {
 .btn-primary:hover {
   background: #6a4de0;
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px var(--accent-glow), 0 0 24px rgba(124, 92, 255, 0.4);
+  box-shadow: 0 8px 30px var(--accent-glow), 0 0 42px rgba(124, 92, 255, 0.7), 0 0 96px rgba(56, 189, 248, 0.28);
 }
 .btn-primary:hover::before {
   opacity: 1;
@@ -414,13 +502,15 @@ body::after {
   border: 1px solid var(--border);
 }
 .btn-outline:hover {
-  background: var(--bg-card);
-  border-color: var(--text-dim);
+  background: rgba(18, 18, 26, 0.9);
+  border-color: rgba(167, 139, 250, 0.72);
   transform: translateY(-2px);
+  box-shadow: 0 0 34px rgba(124, 92, 255, 0.3), 0 0 80px rgba(56, 189, 248, 0.16);
 }
 .btn-telegram:hover {
   border-color: var(--telegram);
   color: var(--telegram);
+  box-shadow: 0 0 36px rgba(42, 171, 238, 0.3), 0 0 90px rgba(42, 171, 238, 0.18);
 }
 .btn-large {
   padding: 18px 40px;
@@ -611,6 +701,10 @@ body::after {
   overflow: hidden;
   border: 1px solid var(--border);
   transition: transform 0.3s, box-shadow 0.3s;
+  perspective: 900px;
+}
+.screenshot-item img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .screenshot-item::before {
   content: "";
@@ -623,6 +717,10 @@ body::after {
 .screenshot-item:hover {
   transform: translateY(-4px) rotateX(2deg);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 18px rgba(124, 92, 255, 0.14);
+}
+.screenshot-item:hover img {
+  transform: scale(1.045);
+  filter: contrast(1.06) brightness(1.07) saturate(1.08);
 }
 .screenshot-item:hover::before {
   opacity: 1;
@@ -756,12 +854,71 @@ body::after {
 /* ANIMATIONS */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(10px);
+  transform: translateY(38px) scale(0.96);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
 }
 .reveal.visible {
   opacity: 1;
+  filter: blur(0);
   transform: translateY(0);
+}
+.section-title.reveal,
+.section-subtitle.reveal {
+  transform: translateY(22px) scale(0.98);
+}
+.feature-category.reveal {
+  transform: translateX(-28px) translateY(24px);
+}
+.feature-category.reveal.visible {
+  transform: translateX(0) translateY(0);
+}
+.feature-card.reveal {
+  transform: translateY(34px) scale(0.92);
+  transform-origin: center top;
+}
+.feature-card.reveal.visible {
+  transform: translateY(0) scale(1);
+}
+.feature-card.reveal.visible:hover {
+  transform: translateY(-6px) scale(1.015);
+}
+.feature-card.reveal.visible.is-active {
+  transform: translateY(-2px) scale(1.01);
+}
+.feature-card.reveal.visible.is-active:hover {
+  transform: translateY(-7px) scale(1.018);
+}
+.screenshot-item.reveal {
+  clip-path: inset(10% 8% 10% 8% round var(--radius));
+  transform: translateY(44px) scale(0.9) rotateX(8deg);
+  transform-origin: center bottom;
+  filter: blur(12px) saturate(0.72);
+}
+.screenshot-item.reveal.visible {
+  clip-path: inset(0 round var(--radius));
+  transform: translateY(0) scale(1) rotateX(0);
+  filter: blur(0) saturate(1);
+}
+.screenshot-item.reveal.visible:hover {
+  transform: translateY(-8px) scale(1.025) rotateX(3deg);
+}
+.download-card.reveal {
+  transform: translateY(48px) scale(0.94);
+}
+.download-card.reveal.visible {
+  transform: translateY(0) scale(1);
+}
+.download-card.reveal.visible:hover {
+  transform: translateY(-4px) scale(1.008);
+}
+.credits.reveal {
+  transform: translateY(26px) scale(0.94);
 }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
@@ -772,7 +929,8 @@ body::after {
 .hero-badge,
 .hero-title,
 .hero-subtitle,
-.hero-buttons {
+.hero-buttons,
+.hero-stats {
   opacity: 0;
   transform: translateY(24px);
   animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -781,6 +939,16 @@ body::after {
 .hero-title  { animation-delay: 0.25s; }
 .hero-subtitle { animation-delay: 0.4s; }
 .hero-buttons { animation-delay: 0.55s; }
+.hero-stats { animation-delay: 0.7s; }
+.stat-pill {
+  animation: statFloat 4.2s ease-in-out infinite alternate;
+}
+.stat-pill:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.stat-pill:nth-child(3) {
+  animation-delay: 0.7s;
+}
 
 @keyframes heroIn {
   to {
@@ -806,6 +974,11 @@ body::after {
 @keyframes pulse {
   0% { transform: scale(0.8); opacity: 0.6; }
   100% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes statFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
 }
 
 @keyframes floatPanel {

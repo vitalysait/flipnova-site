@@ -26,6 +26,7 @@
 
   <div class="glow glow-1"></div>
   <div class="glow glow-2"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <nav class="navbar">
     <div class="container nav-container">
@@ -282,6 +283,40 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    let cursorX = window.innerWidth / 2;
+    let cursorY = window.innerHeight / 2;
+    let glowFrame = null;
+
+    const paintCursorGlow = () => {
+      document.documentElement.style.setProperty('--cursor-x', `${cursorX}px`);
+      document.documentElement.style.setProperty('--cursor-y', `${cursorY}px`);
+      glowFrame = null;
+    };
+
+    window.addEventListener('pointermove', (event) => {
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      document.body.classList.add('cursor-active');
+
+      if (!glowFrame) {
+        glowFrame = requestAnimationFrame(paintCursorGlow);
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', () => {
+      document.body.classList.remove('cursor-active', 'cursor-on-button');
+    });
+
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('pointerenter', () => {
+        document.body.classList.add('cursor-on-button');
+      });
+
+      button.addEventListener('pointerleave', () => {
+        document.body.classList.remove('cursor-on-button');
+      });
+    });
 
     document.querySelectorAll('.feature-card').forEach((card, index) => {
       if (index === 0) {
